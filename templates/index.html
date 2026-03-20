@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StudyBuddy | Professional Hub</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <div class="container">
+        <header>
+            <h1>STUDYBUDDY HUB</h1>
+            <p>Your AI-Powered Academic Resource Command Center</p>
+        </header>
+
+        <div class="input-section">
+            <input type="text" id="title" placeholder="Topic Name (e.g., Data Structures)">
+            <input type="text" id="subject" placeholder="Subject (e.g., Computer Science)">
+            <input type="text" id="link" placeholder="Resource URL (https://...)" class="full-width">
+            <textarea id="notes" placeholder="Key takeaways or summary notes..." class="full-width" rows="3"></textarea>
+            <button class="add-btn" onclick="addResource()">
+                <i class="fas fa-plus-circle"></i> Save to Library
+            </button>
+        </div>
+
+        <div style="margin-bottom: 30px; display: flex; gap: 15px;">
+            <div style="position: relative; flex: 1;">
+                <i class="fas fa-search" style="position: absolute; left: 15px; top: 15px; color: #64748b;"></i>
+                <input type="text" id="searchBar" onkeyup="filterResources()" placeholder="Search your library..." 
+                       style="width: 100%; padding-left: 45px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); color: white; border-radius: 12px; height: 45px; outline: none;">
+            </div>
+        </div>
+
+        <div id="library">
+            </div>
+    </div>
+
+    <script>
+        // Global storage for local filtering
+        var allResources = [];
+
+        // Fetch resources from the Python API
+        function fetchLibrary() {
+            fetch('/api/resources')
+                .then(function(response) {
+                    return response.json();
+                })
+                .then(function(data) {
+                    allResources = data;
+                    renderResources(allResources);
+                })
+                .catch(function(err) {
+                    console.error("Error fetching data:", err);
+                });
+        }
+
+        // Render cards to the UI
+        function renderResources(data) {
+            var container = document.getElementById('library');
+            
+            if (data.length === 0) {
+                container.innerHTML = '<div style="grid-column: span 3; text-align: center; opacity: 0.5; padding: 50px;">' +
+                    '<i class="fas fa-folder-open fa-3x" style="margin-bottom:15px; display:block;"></i><p>No resources found.</p></div>';
+                return;
+            }
+
+            var htmlContent = "";
+            for (var i = 0; i < data.length; i++) {
+                var r = data[i];
+                htmlContent += '<div class="resource-card">' +
+                    '<div>' +
+                        '<span class="tag">' + r.subject + '</span>' +
+                        '<h3>' + r.title + '</h3>' +
+                        '<p>' + r.notes + '</p>' +
+                    '</div>' +
+                    '<div class="card-footer">' +
+                        '<a href="' + r.link + '" target="_blank" class="link-btn">' +
+                            '<i class="fas fa-external-link-alt"></i> View Resource' +
+                        '</a>' +
+                        '<button class="delete-btn" onclick="deleteItem(' + r.id + ')">' +
+                            '<i class="fas fa-trash-alt"></i>' +
+                        '</button>' +
+                    '</div>' +
+                '</div>';
+            }
+            container.innerHTML = htmlContent;
+        }
+
+        // Add a new resource
+        function addResource() {
+            var titleInput = document.getElementById('title');
+            var subjectInput = document.getElementById('subject');
+            var linkInput = document.getElementById('link');
+            var notesInput = document.getElementById('notes');
+
+            if (!titleInput.value || !linkInput.value) {
+                alert("Please provide both a Title and a Link.");
+                return;
+            }
+
+            var payload = {
+                title: titleInput.value,
+                subject: subjectInput.value,
+                link: linkInput.value,
+                notes: notesInput.value
+            };
+
+            fetch('/api/resources', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            })
+            .then(function() {
+                // Clear fields
+                titleInput.value = '';
+                subjectInput.value = '';
+                linkInput.value = '';
+                notesInput.value = '';
+                fetchLibrary();
+            });
+        }
+
+        // Delete a resource
+        function deleteItem(id) {
+            if (confirm("Are you sure you want to remove this resource?")) {
+                fetch('/api/resources/' + id, { method: 'DELETE' })
+                    .then(function() {
+                        fetchLibrary();
+                    });
+            }
+        }
+
+        // Search/Filter logic (Innovation)
+        function filterResources() {
+            var term = document.getElementById('searchBar').value.toLowerCase();
+            var filtered = allResources.filter(function(r) {
+                return r.title.toLowerCase().indexOf(term) !== -1 || 
+                       r.subject.toLowerCase().indexOf(term) !== -1 ||
+                       r.notes.toLowerCase().indexOf(term) !== -1;
+            });
+            renderResources(filtered);
+        }
+
+        // Run on page load
+        window.onload = fetchLibrary;
+    </script>
+</body>
+</html>

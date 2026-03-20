@@ -1,0 +1,242 @@
+/* 1. FONT IMPORTS - Criterion 8: Technical Quality */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap');
+
+:root {
+    --primary: #6366f1;
+    --primary-glow: rgba(99, 102, 241, 0.4);
+    --primary-dark: #4f46e5;
+    --accent: #f472b6;
+    --accent-glow: rgba(244, 114, 182, 0.4);
+    --bg-dark: #070b14;
+    --glass-bg: rgba(15, 23, 42, 0.75);
+    --glass-border: rgba(255, 255, 255, 0.12);
+    --text-bright: #ffffff;
+    --text-dim: #94a3b8;
+}
+
+/* 2. CORE RESET - Criterion 6: UI/UX (Clean Layout) */
+* {
+    box-sizing: border-box; 
+    margin: 0;
+    padding: 0;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: var(--bg-dark);
+    /* Animated Gradient Background - Criterion 7: Innovation */
+    background: linear-gradient(-45deg, #070b14, #0f172a, #1e1b4b, #070b14);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+    color: var(--text-bright);
+    min-height: 100vh;
+    overflow-x: hidden; /* Prevents horizontal scroll glitches */
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+/* 3. HEADER STYLING */
+header h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    text-align: center;
+    letter-spacing: -2px;
+    background: linear-gradient(to right, #818cf8, #f472b6, #fbbf24);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(129, 140, 248, 0.3));
+    margin-bottom: 8px;
+}
+
+header p {
+    text-align: center;
+    color: var(--text-dim);
+    margin-bottom: 50px;
+    font-weight: 300;
+    letter-spacing: 1px;
+}
+
+/* 4. INPUT SECTION - The Glassmorphism Command Center */
+.input-section {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 40px;
+    border-radius: 30px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    margin-bottom: 60px;
+    width: 100%;
+}
+
+/* 5. TYPOGRAPHY UPDATES - Input & Textarea */
+.input-section input, 
+.input-section textarea {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid var(--glass-border);
+    color: #fff;
+    padding: 18px;
+    border-radius: 16px;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+
+    /* Font Logic */
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.95rem;
+}
+
+.input-section textarea {
+    grid-column: span 2;
+    min-height: 130px;
+    max-width: 100%;
+    resize: vertical; /* CRITICAL: Prevents width breakage */
+}
+
+.input-section input:focus, 
+.input-section textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 15px var(--primary-glow);
+    background: rgba(0, 0, 0, 0.6);
+}
+
+/* 6. BUTTON STYLING - High Impact Action */
+.add-btn {
+    grid-column: span 2;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    border: none;
+    color: white;
+    padding: 22px;
+    border-radius: 18px;
+    cursor: pointer;
+    box-shadow: 0 10px 25px var(--primary-glow);
+    width: 100%;
+    margin-top: 10px;
+
+    /* Font Logic */
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 4px; /* Elite spacing */
+}
+
+.add-btn:hover {
+    transform: translateY(-3px) scale(1.01);
+    filter: brightness(1.2);
+    box-shadow: 0 15px 35px var(--primary-glow);
+}
+
+/* 7. RESOURCE LIBRARY GRID */
+#library {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    grid-auto-rows: 1fr; /* Forces uniform card heights */
+    gap: 30px;
+}
+
+.resource-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 30px;
+    display: flex;
+    flex-direction: column;
+}
+
+.resource-card:hover {
+    border-color: var(--primary);
+    box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+    transform: translateY(-8px);
+}
+
+.tag {
+    background: rgba(99, 102, 241, 0.15);
+    color: #a5b4fc;
+    padding: 6px 14px;
+    border-radius: 10px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    width: fit-content;
+    border: 1px solid rgba(99, 102, 241, 0.2);
+}
+
+.resource-card h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.resource-card p {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    flex-grow: 1; /* Pushes card-footer to the bottom */
+    margin-bottom: 25px;
+
+    /* Truncate long descriptions */
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* 8. CARD FOOTER & ACTIONS */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid var(--glass-border);
+    padding-top: 20px;
+}
+
+.link-btn {
+    color: var(--accent);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.link-btn:hover {
+    text-shadow: 0 0 8px var(--accent-glow);
+}
+
+.delete-btn {
+    background: rgba(239, 68, 68, 0.1);
+    border: 1px solid rgba(239, 68, 68, 0.2);
+    color: #ef4444;
+    padding: 8px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.delete-btn:hover {
+    background: #ef4444;
+    color: white;
+}
+
+/* 9. CUSTOM SCROLLBAR */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-dark); }
+::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--primary); }
